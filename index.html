@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الآفاق</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        
+        :root {
+            --bg-dark: #0a0f1a;
+            --card-bg: #111827;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(90deg, #111827 0%, #1e3a8a 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            color: #fff;
+        }
+
+        .search-filter-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .search-bar, .filters select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            outline: none;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .book-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #1f2937;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .book-image {
+            width: 100%;
+            height: 250px;
+            background-color: #374151;
+            object-fit: cover;
+        }
+
+        .book-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .book-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+        }
+
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+        }
+
+        .tag {
+            background-color: #1e3a8a;
+            color: #bfdbfe;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>مكتبة الآفاق</h1>
+    </header>
+
+    <div class="search-filter-container">
+        <input type="text" class="search-bar" placeholder="ابحث عن كتاب...">
+        <div class="filters">
+            <select>
+                <option value="">اختر الصف</option>
+                <option value="prep1">الأول الإعدادي</option>
+                <option value="prep2">الثاني الإعدادي</option>
+                <option value="prep3">الثالث الإعدادي</option>
+                <option value="sec1">الأول الثانوي</option>
+                <option value="sec2">الثاني الثانوي</option>
+                <option value="sec3">الثالث الثانوي</option>
+            </select>
+            <select>
+                <option value="">اختر المادة</option>
+                <option value="arabic">لغة عربية</option>
+                <option value="math">رياضيات</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="books-grid">
+        <div class="book-card" onclick="window.location.href='book_details.php?id=1'">
+            <img src="placeholder.jpg" alt="صورة الكتاب" class="book-image">
+            <div class="book-info">
+                <h3 class="book-title">الأضواء عربي</h3>
+                <div class="tags">
+                    <span class="tag">أولى إعدادي</span>
+                    <span class="tag">الفصل الأول</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
